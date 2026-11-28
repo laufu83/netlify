@@ -1,4 +1,3 @@
-import { Request } from 'express';
 import { v4 } from 'uuid';
 
 export class Logger {
@@ -7,9 +6,9 @@ export class Logger {
   private method?: string;
 
   constructor(req?: Request) {
-    this.reqId = req?.headers['x-request-id'] as string || v4();
-    this.path = req?.path;
+    this.reqId = req?.headers.get('x-request-id') || v4();
     this.method = req?.method;
+    this.path = req ? new URL(req.url).pathname : undefined;
   }
 
   private getPrefix() {

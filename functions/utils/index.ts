@@ -1,4 +1,5 @@
 import crypto from "crypto";
+import { pinyin } from 'pinyin-pro';
 interface CaptchaResult {
   text: string;
   data: string;
@@ -30,6 +31,41 @@ export function generateCode() {
 //   };
 // }
 
+// 拼音配置
+const MAX_LENGTH = 50;
+
+/**
+ * 根据片名生成大写拼音首字母，仅保留A-Z，无缓存
+ */
+export function getFirstLetter(str: string): string {
+  const trimStr = str?.trim();
+  if (!trimStr) return '';
+
+  try {
+    const lettersRaw = pinyin(trimStr, {
+      pattern: 'first',
+      type: 'string',
+      toneType: 'none'
+    }).toUpperCase();
+
+    // 正则修改：保留大写字母 A-Z + 数字 0-9
+    let letters = lettersRaw.replace(/[^A-Z0-9]/g, '');
+
+    if (!letters) {
+      const firstChar = trimStr[0].toUpperCase();
+      letters = /[A-Z0-9]/.test(firstChar) ? firstChar : '';
+    }
+
+    // 长度截断
+    if (letters.length > MAX_LENGTH) {
+      letters = letters.substring(0, MAX_LENGTH);
+    }
+
+    return letters;
+  } catch {
+    return '';
+  }
+}
 
 export function createCaptcha(): CaptchaResult {
   // 验证码字符池，去掉易混淆字符
