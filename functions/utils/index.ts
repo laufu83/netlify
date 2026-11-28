@@ -67,6 +67,25 @@ export function getFirstLetter(str: string): string {
   }
 }
 
+export function cleanhtml(html: string): string {
+  if (!html) return '';
+  return html
+    // 去掉 HTML 标签（保留标签内文字）
+    .replace(/<[^>]*>/g, ' ')
+    // 把 HTML 实体 &nbsp; 换成普通空格
+    .replace(/&nbsp;/gi, ' ')
+    // 其他常见实体（可选）
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'")
+    // 把连续空白压缩成一个空格
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+
 export function createCaptcha(): CaptchaResult {
   // 验证码字符池，去掉易混淆字符
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -141,3 +160,4 @@ export function getSafeTable(table?: string) {
   return table?.replace(/[^a-zA-Z0-9_]/g, '') || 'vod_dytt';
 }
 export * from './logger';
+export * from './res';

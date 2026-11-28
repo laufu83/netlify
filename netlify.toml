@@ -4,6 +4,9 @@
   publish = "dist"
 # 云端构建执行打包命令
   command = "npm run build"
+  
+[functions]
+  node_bundler = "esbuild"
 
 [[redirects]]
   from = "/api/*"

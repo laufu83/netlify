@@ -5,7 +5,7 @@ import authRouter from './router/auth';
 import movieRouter from './router/movie';
 import s3Router from './router/s3';
 import { handle } from '@hono/netlify';
-import {errorResponse} from './middleware/response'
+import { errorResponse } from './utils'
 
 
 const app = new Hono();
@@ -21,13 +21,13 @@ app.route('/api/s3', s3Router);
 
 // 未匹配路径统一返回 JSON 404
 app.notFound((c) => {
-  return c.json(errorResponse('not_found', 404, `路径不存在: ${c.req.method} ${c.req.path}`), 404);
+    return errorResponse(404, `路径不存在: ${c.req.method} ${c.req.path}`);
 });
 
 // 全局错误兜底
 app.onError((err, c) => {
-  console.error('[Unhandled Error]', err);
-  return c.json(errorResponse('server_error', 500, err.message || '服务器内部错误'), 500);
+    console.error('[Unhandled Error]', err);
+    return errorResponse(500, err.message || '服务器内部错误');
 });
 
 export default handle(app);
