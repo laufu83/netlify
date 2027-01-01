@@ -13,6 +13,12 @@ const app = new Hono();
 // 全局中间件
 app.use('*', logger());
 app.use('*', cors());
+
+
+// 直接挂载，router 内部已有完整路径
+app.route('/api/auth', authRouter);
+app.route('/api/vod', movieRouter);
+app.route('/api/s3', s3Router);
 // ===== 默认接口 =====
 app.get('/', (c) => {
   return c.json({
@@ -38,12 +44,6 @@ app.get('/health', (c) => {
     env: process.env.NODE_ENV || 'development'
   });
 });
-
-// 直接挂载，router 内部已有完整路径
-app.route('/api/auth', authRouter);
-app.route('/api/vod', movieRouter);
-app.route('/api/s3', s3Router);
-
 // 未匹配路径统一返回 JSON 404
 app.notFound((c) => {
     return errorResponse(404, `路径不存在: ${c.req.method} ${c.req.path}`);
