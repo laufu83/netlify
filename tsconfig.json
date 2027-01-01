@@ -1,3 +1,4 @@
+
 {
   "compilerOptions": {
     "target": "ES2022",
@@ -9,8 +10,8 @@
     "types": ["node"],
     "forceConsistentCasingInFileNames": true,
     "outDir": "./dist",
-    "rootDir": "./"
+    "rootDir": "./functions"
   },
-  "include": ["functions/**/*"],
+  "include": ["functions/**/*.ts"],
   "exclude": ["node_modules", "dist"]
 }
