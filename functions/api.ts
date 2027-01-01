@@ -13,6 +13,31 @@ const app = new Hono();
 // 全局中间件
 app.use('*', logger());
 app.use('*', cors());
+// ===== 默认接口 =====
+app.get('/', (c) => {
+  return c.json({
+    name: 'VOD API',
+    version: '1.0.0',
+    status: 'ok',
+    endpoints: {
+      auth: '/api/auth',
+      vod: '/api/vod',
+      s3: '/api/s3',
+      health: '/health'
+    }
+  });
+});
+
+// ===== 健康检查 =====
+// 轻量级探活：不访问数据库/外部依赖，适合 LB、K8s、Netlify 健康探测
+app.get('/health', (c) => {
+  return c.json({
+    status: 'ok',
+    timestamp: new Date().toISOString(),
+    uptime: Math.floor(process.uptime()),
+    env: process.env.NODE_ENV || 'development'
+  });
+});
 
 // 直接挂载，router 内部已有完整路径
 app.route('/api/auth', authRouter);
