@@ -2,8 +2,7 @@
 node_modules/
 functions-serve/
 dist/
-build/      
-public/     
+build/       
 .env
 # 忽略常见的压缩打包文件
 *.zip
